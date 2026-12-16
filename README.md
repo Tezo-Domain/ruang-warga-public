@@ -2,6 +2,14 @@
 
 Aplikasi warga berupa PWA berbahasa Indonesia untuk iuran, kegiatan, pengumuman, dan laporan lingkungan RT. Tidak memerlukan dependensi atau akun.
 
+## Aplikasi publik
+
+GitHub Actions menerbitkan aplikasi ke GitHub Pages setiap ada perubahan pada branch `main`. Setelah deployment pertama selesai, buka:
+
+<https://tezo-domain.github.io/ruang-warga-public/>
+
+Di Android, buka alamat tersebut di Chrome lalu pilih **Tambahkan ke layar utama** atau **Instal aplikasi**. PWA memerlukan HTTPS untuk dipasang dan mendukung mode offline.
+
 ## Menjalankan lokal
 
 Jalankan server statis dari folder proyek, misalnya:
