@@ -136,7 +136,7 @@ function homePage() {
   return `
     <section class="page">
       <div class="greeting">
-        <span class="eyebrow">SELAMAT PAGI 👋</span>
+        <span class="eyebrow">SELAMAT DATANG 👋</span>
         <h1>Halo, Warga RT 03!</h1>
         <p>Senang bertemu lagi di lingkungan kita.</p>
       </div>
