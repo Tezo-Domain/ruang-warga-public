@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -60,3 +60,24 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Prepare release APK
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/warga-rt-03.apk
+
+      - name: Publish APK release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.1.0 release/warga-rt-03.apk --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v1.1.0 release/warga-rt-03.apk \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Warga RT 03 v1.1.0" \
+              --notes "APK Android siap pasang. Versi ini menyertakan cetak rekap iuran warga yang lunas."
+          fi

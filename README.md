@@ -12,7 +12,7 @@ Di Android, buka alamat tersebut di Chrome lalu pilih **Tambahkan ke layar utama
 
 ## Unduh APK Android
 
-Unduh APK siap pasang dari [rilis terbaru](https://github.com/Tezo-Domain/ruang-warga-public/releases/latest/download/warga-rt-03.apk). APK membundel aplikasi agar dapat dibuka tanpa koneksi internet. Data yang dibuat di APK tersimpan lokal di perangkat dan tidak dibagikan dengan versi web.
+Unduh APK siap pasang versi terbaru dari [rilis terbaru](https://github.com/Tezo-Domain/ruang-warga-public/releases/latest/download/warga-rt-03.apk). APK membundel aplikasi agar dapat dibuka tanpa koneksi internet. Data yang dibuat di APK tersimpan lokal di perangkat dan tidak dibagikan dengan versi web.
 
 Saat memasang, Android mungkin meminta izin untuk memasang aplikasi dari sumber ini.
 

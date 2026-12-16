@@ -225,6 +225,9 @@ textarea.input-control { min-height: 98px; resize: vertical; }
 .activity-meta, .activity-location { color: var(--muted); font-size: 10px; }
 .activity-location::before { content: "⌖ "; color: var(--burgundy); }
 .activity-content p { margin: 7px 0 0; color: #68756f; font-size: 12px; line-height: 1.55; }
+.print-trigger { margin-top: 12px; }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+.print-sheet { display: none; }
 
 .bottom-nav {
   position: fixed;
@@ -253,6 +256,44 @@ textarea.input-control { min-height: 98px; resize: vertical; }
   body { padding: 20px 0; }
   .app-shell { min-height: calc(100vh - 40px); border: 1px solid #8e4a5b; border-radius: 28px; box-shadow: 0 10px 50px #260b172e; }
   .bottom-nav { bottom: 20px; border-right: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 0 0 28px 28px; }
+}
+
+@media print {
+  @page { margin: 15mm; }
+  html, body { min-width: 0; min-height: 0; background: #fff !important; color: #111 !important; }
+  body * { visibility: hidden !important; }
+  .topbar, .bottom-nav, #toast { display: none !important; }
+  .app-shell, #app-main, #app-main .page {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  #app-main .page > :not(.print-sheet) { display: none !important; }
+  .print-sheet, .print-sheet * { visibility: visible !important; }
+  .print-sheet {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    font: 12pt/1.45 system-ui, sans-serif !important;
+  }
+  .print-sheet h1 { margin: 0 0 4pt; color: #111 !important; font-size: 18pt; text-align: center; }
+  .print-sheet h2 { margin: 0 0 16pt; color: #111 !important; font-size: 13pt; text-align: center; }
+  .print-sheet > p { margin: 0 0 10pt; color: #111 !important; }
+  .print-sheet table { width: 100%; border-collapse: collapse; color: #111; }
+  .print-sheet th, .print-sheet td { padding: 7pt; border: 1px solid #555; text-align: left; }
+  .print-sheet th { font-weight: 700; }
+  .print-sheet .print-date { margin-top: 14pt; text-align: right; }
+  .print-signatures { display: flex; justify-content: space-between; margin-top: 42pt; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

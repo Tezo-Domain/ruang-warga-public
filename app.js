@@ -162,8 +162,17 @@ function homePage() {
 
 function duesPage() {
   const members = getMembers();
+  const paidMembers = members.filter((member) => member.paidPeriod === currentPeriod);
+  const paidTotal = paidMembers.reduce((total, member) => total + Number(member.amount || 0), 0);
   const reminders = getReminders().sort((a, b) => a.date.localeCompare(b.date));
   const todayValue = dateInputValue(today);
+  const paidRows = paidMembers.map((member, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHtml(member.name)}</td>
+      <td>${formatCurrency(Number(member.amount))}</td>
+      <td>Lunas</td>
+    </tr>`).join("");
   const memberOptions = members.map((member) => `<option value="${escapeHtml(member.id)}">${escapeHtml(member.name)}</option>`).join("");
   const memberCards = members.map((member) => {
     const isPaid = member.paidPeriod === currentPeriod;
@@ -198,6 +207,22 @@ function duesPage() {
 
       <div class="section-heading"><h2>Daftar warga</h2><span class="list-count">${members.length}</span></div>
       ${members.length ? `<div class="resident-list">${memberCards}</div>` : `<div class="empty-state"><div class="empty-icon" aria-hidden="true">⌂</div>Belum ada warga. Tambahkan nama dan nominal iuran untuk mulai mencatat.</div>`}
+      <button class="button button-primary button-block print-trigger" type="button" data-action="print-paid" ${paidMembers.length ? "" : "disabled"}>Cetak rekap warga lunas (${paidMembers.length})</button>
+      <section class="print-sheet" aria-label="Rekap iuran warga lunas">
+        <h1>REKAP IURAN WARGA</h1>
+        <h2>Warga RT 03</h2>
+        <p>Periode: ${escapeHtml(currentPeriod)}</p>
+        <table>
+          <thead><tr><th>No.</th><th>Nama warga</th><th>Nominal</th><th>Status</th></tr></thead>
+          <tbody>${paidRows || `<tr><td colspan="4">Belum ada warga yang lunas.</td></tr>`}</tbody>
+          <tfoot><tr><th colspan="2">Total (${paidMembers.length} warga)</th><th>${formatCurrency(paidTotal)}</th><th></th></tr></tfoot>
+        </table>
+        <p class="print-date">Dicetak: ${escapeHtml(todayDate)}</p>
+        <div class="print-signatures">
+          <div>Ketua RT 03<br><br><br>(________________)</div>
+          <div>Bendahara<br><br><br>(________________)</div>
+        </div>
+      </section>
 
       <div class="section-heading reminder-section-heading"><h2>Buat pengingat</h2></div>
       ${members.length ? `
@@ -292,6 +317,15 @@ document.addEventListener("click", (event) => {
   if (pageButton) {
     event.preventDefault();
     render(pageButton.dataset.page);
+    return;
+  }
+  const printButton = event.target.closest("[data-action='print-paid']");
+  if (printButton) {
+    if (window.Android && typeof window.Android.printPage === "function") {
+      window.Android.printPage();
+    } else {
+      window.print();
+    }
     return;
   }
   const paymentButton = event.target.closest("[data-action='toggle-payment']");
